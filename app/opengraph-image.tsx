@@ -14,13 +14,12 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: "0 96px",
-        color: "#e8edf5",
-        backgroundColor: "#07080d",
-        backgroundImage: "linear-gradient(135deg, #2a2899 0%, #07080d 55%)",
+        color: "#eceefc",
+        backgroundColor: "#10122e",
       }}
     >
       <div style={{ fontSize: 96, letterSpacing: -3 }}>Wojciech Wnek</div>
-      <div style={{ marginTop: 16, fontSize: 48, color: "#a5b4fc" }}>Frontend Developer</div>
+      <div style={{ marginTop: 16, fontSize: 48, color: "#7673ff" }}>Frontend Developer</div>
     </div>,
     size,
   );

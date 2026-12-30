@@ -5,18 +5,13 @@ import { EXPERIENCE, REFERENCES } from "@/data/experience";
 
 const Experience = () => {
   return (
-    <section id="experience">
+    <section id="experience" className="pt-20 md:pt-32">
       <Timeline data={EXPERIENCE} />
-      <div className="w-full pb-20 font-sans md:px-10 lg:pb-40">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="2xs:px-8 mt-10 mb-20 w-full px-5 text-3xl leading-tight font-black tracking-tight md:px-0 md:text-4xl xl:text-5xl">
-            Reference
-          </h2>
-          <div className="2xs:px-8 flex flex-col items-center px-5">
-            {REFERENCES.map((item, index) => (
-              <ReferenceCard key={index} data={item} />
-            ))}
-          </div>
+      <div className="bg-card mt-20 py-20 md:mt-32 md:py-28">
+        <div className="container-page">
+          {REFERENCES.map((item) => (
+            <ReferenceCard key={item.name} data={item} />
+          ))}
         </div>
       </div>
     </section>

@@ -10,59 +10,28 @@ export const ABOUT = {
   },
 };
 
-export const SKILLS = [
+export const SKILLS_TITLE = "What I do";
+
+export const MAIN_SKILL = {
+  title: "Frontend is my main thing",
+  description:
+    "I build web apps in React and Next.js, from hazard reporting tools to Stripe payments.",
+  technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Query"],
+  proof: {
+    label: "See the Stripe integration in JumpseatSMS",
+    link: "#jumpseatsms",
+  },
+};
+
+export const OTHER_SKILLS = [
   {
-    id: "frontend",
-    title: "Frontend Development",
-    description:
-      "Building scalable and high-performance user interfaces for production web applications.",
-    technologies: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Responsive Design",
-      "Accessibility (WCAG)",
-    ],
+    title: "I can handle the backend too",
+    description: "I build APIs in Django when a feature needs more than a UI.",
+    technologies: ["Django", "Django REST Framework", "SQL"],
   },
   {
-    id: "backend",
-    title: "Backend & APIs",
-    description:
-      "Designing and integrating backend services to support modern frontend applications.",
-    technologies: [
-      "Django",
-      "Django REST Framework",
-      "API design & validation",
-      "Authentication & permissions",
-      "SQL",
-      "Third-party integrations",
-    ],
-  },
-  {
-    id: "tooling",
-    title: "Tooling & Architecture",
-    description: "Ensuring code quality, performance, and long-term maintainability.",
-    technologies: [
-      "Git",
-      "Docker",
-      "CI/CD Pipelines",
-      "Clean Architecture",
-      "Testing (Jest, RTL)",
-      "Code Reviews",
-    ],
-  },
-  {
-    id: "collaboration",
-    title: "Product & Collaboration",
-    description: "Working effectively with teams to deliver real, user-focused products.",
-    technologies: [
-      "Agile / Scrum",
-      "Cross-functional collaboration",
-      "Mentoring junior developers",
-      "Technical ownership",
-      "UI/UX collaboration (Figma)",
-      "Remote teamwork",
-    ],
+    title: "I get it to production",
+    description: "I set up tests, Docker and CI/CD so releases stay boring.",
+    technologies: ["Docker", "CI/CD", "Jest", "RTL"],
   },
 ];

@@ -92,7 +92,7 @@ const Nav = () => {
           duration: navDuration,
           ease: "easeInOut",
         }}
-        className="bg-card fixed left-0 z-50 hidden origin-right items-center overflow-hidden shadow-2xl md:flex"
+        className="bg-card fixed left-0 z-50 hidden origin-right items-center overflow-hidden md:flex"
       >
         <motion.div
           variants={contentVariants}
@@ -104,8 +104,14 @@ const Nav = () => {
           style={{
             transformOrigin: "right center",
           }}
-          className="relative z-10 flex w-full items-center justify-between gap-8 px-8 text-sm font-medium whitespace-nowrap before:w-9 before:content-['']"
+          className="relative z-10 flex w-full items-center justify-between gap-8 px-8 text-sm font-medium whitespace-nowrap"
         >
+          <NavLink
+            label="Wojciech Wnek"
+            link="#home"
+            onNavClick={() => setIsOpen(false)}
+            className="text-base font-semibold"
+          />
           <ul className="flex gap-8">
             {MENU.map((item) => (
               <NavLink

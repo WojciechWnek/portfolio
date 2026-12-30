@@ -1,5 +1,3 @@
-import { Card, CardContent } from "../ui/card";
-
 type ReferenceCardProps = {
   name: string;
   role: string;
@@ -10,28 +8,18 @@ type ReferenceCardProps = {
 
 const ReferenceCard = ({ data }: { data: ReferenceCardProps }) => {
   return (
-    <Card className="max-w-2xl shadow-lg xl:max-w-4xl">
-      <CardContent className="flex gap-10">
-        {/* <div className="hidden items-center pb-30 lg:flex">
-          <Image
-            width={100}
-            height={100}
-            src={data.image}
-            alt={data.name}
-            className="min-w-32 rounded-full xl:min-w-40"
-          />
-        </div> */}
-        <div className="flex flex-col gap-8">
-          <div className="whitespace-pre-line">{data.references}</div>
-          <div className="flex flex-col gap-1">
-            <span className="text-lg font-bold">{data.name}</span>
-            <span className="text-muted-foreground font-light">
-              {data.role} at {data.company}
-            </span>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    <figure className="grid gap-x-10 gap-y-8 lg:grid-cols-12">
+      <div className="lg:col-span-4">
+        <h2 className="display text-section">Reference</h2>
+        <figcaption className="mt-6 text-lg">
+          <span className="block font-semibold">{data.name}</span>
+          {data.role} at {data.company}
+        </figcaption>
+      </div>
+      <blockquote className="max-w-[65ch] text-lg leading-relaxed whitespace-pre-line md:text-xl md:leading-relaxed lg:col-span-8">
+        {data.references}
+      </blockquote>
+    </figure>
   );
 };
 

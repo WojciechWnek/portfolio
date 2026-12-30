@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 
+import { cn } from "@/lib/utils";
+
 type NavLinkProps = {
   label: string;
   link: string;
   onNavClick: () => void;
+  className?: string;
 };
 
 const scrollToView = (link: string) => {
@@ -14,10 +17,10 @@ const scrollToView = (link: string) => {
   element.scrollIntoView();
 };
 
-const NavLink = ({ label, link, onNavClick }: NavLinkProps) => (
+const NavLink = ({ label, link, onNavClick, className }: NavLinkProps) => (
   <Link
     href={"/" + link}
-    className="transition-opacity hover:opacity-70"
+    className={cn("hover:text-primary transition-colors", className)}
     onClick={() => {
       onNavClick();
       scrollToView(link);

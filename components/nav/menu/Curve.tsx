@@ -19,13 +19,8 @@ const Curve = () => {
   };
 
   return (
-    <svg className="absolute top-0 -left-24.75 w-25 h-full fill-card stroke-none">
-      <motion.path
-        variants={curve}
-        initial="initial"
-        animate="enter"
-        exit="exit"
-      ></motion.path>
+    <svg className="fill-card absolute top-0 -left-24.75 h-full w-25 stroke-none">
+      <motion.path variants={curve} initial="initial" animate="enter" exit="exit"></motion.path>
     </svg>
   );
 };

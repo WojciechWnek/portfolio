@@ -4,9 +4,9 @@ export type DescriptionEntry = {
 
 const Description = ({ descriptionList }: DescriptionEntry) => {
   return (
-    <ul className="flex list-disc flex-col gap-4 text-lg">
-      {descriptionList.map((item, index) => (
-        <li key={index}>{item}</li>
+    <ul className="marker:text-primary max-w-[68ch] list-disc space-y-3 pl-5 text-lg leading-relaxed">
+      {descriptionList.map((item) => (
+        <li key={item}>{item.trim()}</li>
       ))}
     </ul>
   );

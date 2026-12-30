@@ -110,17 +110,17 @@ export function ContactForm() {
           />
         </div>
         {emailStatus.success === true && (
-          <div role="status" className="text-success flex justify-center font-bold">
+          <div role="status" className="text-success font-semibold">
             {emailStatus.message}
           </div>
         )}
         {emailStatus.success === false && (
-          <div role="alert" className="text-destructive flex justify-center font-bold">
+          <div role="alert" className="text-destructive font-semibold">
             {emailStatus.message}
           </div>
         )}
-        <div className="flex justify-center">
-          <Button disabled={isPending} className="text-accent-foreground sm:w-60 md:w-min">
+        <div>
+          <Button disabled={isPending} className="h-12 px-6 text-base">
             Send message
           </Button>
         </div>

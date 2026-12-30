@@ -1,77 +1,36 @@
-"use client";
-
-import { motion } from "motion/react";
-
-import { FlipWords } from "../ui/flip-words";
 import Link from "next/link";
-import MagicButton from "../ui/magic-button";
+
+import InspectedWord from "./InspectedWord";
+import { Button } from "../ui/button";
 
 import { HOME } from "@/data/home";
 
-const variants = {
-  hidden: { opacity: 0, x: -50 },
-  visible: { opacity: 1, x: 0 },
-};
-
 const Hero = () => {
   return (
-    <div className="2xs:px-8 flex w-xl flex-col items-center justify-center px-5 pt-12 sm:px-8 lg:w-4xl xl:w-5xl xl:pt-20">
-      <h1 className="w-full text-4xl leading-tight tracking-tight md:text-5xl xl:text-6xl">
-        <motion.span
-          className="font-black"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1.2 }}
-        >
-          {HOME.title.part1}
-        </motion.span>
-        <br className="md:hidden" />
-        <motion.span
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1.5 }}
-        >
-          <FlipWords
-            words={HOME.title.words}
-            duration={4000}
-            className="text-5xl font-bold md:text-6xl xl:text-7xl"
-          />
-        </motion.span>
+    <div className="container-page flex flex-1 flex-col justify-center pt-28 pb-16">
+      <h1 className="display text-[clamp(2.05rem,7.6vw,6.25rem)] leading-[1.12]">
+        {HOME.title.part1}
         <br />
-        <motion.span
-          className="font-black"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1.8 }}
-        >
-          {HOME.title.part2}
-        </motion.span>
+        <InspectedWord words={HOME.title.words} />
+        <br />
+        <span className="mt-[max(0.35em,1.6rem)] inline-block">{HOME.title.part2}</span>
       </h1>
 
-      <motion.div
-        variants={variants}
-        initial="hidden"
-        animate="visible"
-        transition={{ delay: 3 }}
-        className="mt-10 flex w-full flex-col items-center gap-4 lg:mt-14"
-      >
-        <p className="text-muted-foreground w-full text-base font-medium md:text-lg xl:text-xl">
-          {HOME.description1}
-        </p>
-
-        <p className="text-muted-foreground w-full text-sm md:text-base xl:text-lg">
-          {HOME.description2}
-        </p>
-
-        <div className="mt-10">
-          <Link href="#experience">
-            <MagicButton>{HOME.cta}</MagicButton>
-          </Link>
+      <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:items-end">
+        <div className="space-y-3 md:col-span-8">
+          <p className="max-w-[62ch] text-lg leading-relaxed md:text-xl">
+            {HOME.description1.trim()}
+          </p>
+          <p className="text-muted-foreground max-w-[62ch] leading-relaxed md:text-lg">
+            {HOME.description2}
+          </p>
         </div>
-      </motion.div>
+        <div className="md:col-span-4 md:justify-self-end">
+          <Button asChild className="h-12 px-6 text-base">
+            <Link href="#experience">{HOME.cta}</Link>
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

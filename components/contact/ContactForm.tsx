@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Input } from "./Input";
 import { Textarea } from "./Textarea";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "./Form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "./Form";
 import { sendEmail } from "@/emails/sendEmail";
 import { Button } from "../ui/button";
 
@@ -45,34 +45,34 @@ export function ContactForm() {
   });
 
   const onSubmit = (data: z.infer<typeof ContactFormSchema>) => {
-    startTransition(() => {
-      sendEmail(data)
-        .then((response) => {
-          setEmailStatus(response);
-          if (response.success) {
-            form.reset();
-          }
-        })
-        .catch(() => {
-          setEmailStatus({
-            success: false,
-            message: "Server error. Try again later.",
-          });
+    startTransition(async () => {
+      try {
+        const response = await sendEmail(data);
+        setEmailStatus(response);
+        if (response.success) {
+          form.reset();
+        }
+      } catch {
+        setEmailStatus({
+          success: false,
+          message: "Server error. Try again later.",
         });
+      }
     });
   };
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-9">
+      <form noValidate onSubmit={form.handleSubmit(onSubmit)} className="space-y-9">
         <div className="space-y-4">
           <FormField
             control={form.control}
             name={"fullname"}
             render={({ field }) => (
               <FormItem>
+                <FormLabel>Full Name</FormLabel>
                 <FormControl>
-                  <Input {...field} placeholder={"Full Name"} disabled={isPending} />
+                  <Input {...field} autoComplete="name" disabled={isPending} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -83,8 +83,9 @@ export function ContactForm() {
             name={"email"}
             render={({ field }) => (
               <FormItem>
+                <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input {...field} placeholder={"Email"} disabled={isPending} />
+                  <Input {...field} type="email" autoComplete="email" disabled={isPending} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -95,6 +96,7 @@ export function ContactForm() {
             name={"message"}
             render={({ field }) => (
               <FormItem>
+                <FormLabel>Message</FormLabel>
                 <FormControl>
                   <Textarea
                     {...field}
@@ -108,15 +110,17 @@ export function ContactForm() {
           />
         </div>
         {emailStatus.success === true && (
-          <div className="text-success flex justify-center font-bold">{emailStatus.message}</div>
-        )}
-        {emailStatus.success === false && (
-          <div className="text-destructive flex justify-center font-bold">
+          <div role="status" className="text-success font-semibold">
             {emailStatus.message}
           </div>
         )}
-        <div className="flex justify-center">
-          <Button disabled={isPending} className="text-accent-foreground sm:w-60 md:w-min">
+        {emailStatus.success === false && (
+          <div role="alert" className="text-destructive font-semibold">
+            {emailStatus.message}
+          </div>
+        )}
+        <div>
+          <Button disabled={isPending} className="h-12 px-6 text-base">
             Send message
           </Button>
         </div>

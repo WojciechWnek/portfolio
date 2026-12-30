@@ -4,7 +4,7 @@ import { Resend } from "resend";
 import * as z from "zod";
 import { headers } from "next/headers";
 
-import { ratelimit } from "@/lib/rate-limit";
+import { isWithinRateLimit } from "@/lib/rate-limit";
 import EmailTemplate from "@/emails/EmailTemplate";
 
 const ContactFormSchema = z.object({
@@ -19,28 +19,16 @@ const getClientIp = async () => {
 };
 
 export async function sendEmail(data: z.infer<typeof ContactFormSchema>) {
-  // Rate limiting logic (commented out for now)
-  // const ip = await getClientIp();
-  // const { success } = await ratelimit.limit(ip);
-
-  // if (!success) {
-  //   return {
-  //     success: false,
-  //     message: "Too many messages. Please try again later.",
-  //   };
-  // }
-
   const apiKey = process.env.RESEND_API_KEY;
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
 
-  if (!apiKey) {
-    console.error("Missing RESEND_API_KEY environment variable");
+  if (!apiKey || !contactEmail) {
+    console.error("Missing RESEND_API_KEY or NEXT_PUBLIC_CONTACT_EMAIL environment variable");
     return {
       success: false,
       message: "Server configuration error. Please try again later.",
     };
   }
-
-  const resend = new Resend(apiKey);
 
   const parsed = ContactFormSchema.safeParse(data);
 
@@ -51,12 +39,22 @@ export async function sendEmail(data: z.infer<typeof ContactFormSchema>) {
     };
   }
 
+  if (!(await isWithinRateLimit(await getClientIp()))) {
+    return {
+      success: false,
+      message: "Too many messages. Please try again later.",
+    };
+  }
+
   const { fullname, email, message } = parsed.data;
 
   try {
-    await resend.emails.send({
+    const resend = new Resend(apiKey);
+
+    // Resend reports API errors in the result instead of throwing
+    const { error } = await resend.emails.send({
       from: "Portfolio <wojciechwnek@resend.dev>",
-      to: [process.env.NEXT_PUBLIC_CONTACT_EMAIL!],
+      to: [contactEmail],
       subject: `New message from ${fullname}`,
       replyTo: email,
       react: EmailTemplate({
@@ -66,12 +64,14 @@ export async function sendEmail(data: z.infer<typeof ContactFormSchema>) {
       }),
     });
 
+    if (error) throw error;
+
     return {
       success: true,
       message: "Message sent successfully!",
     };
   } catch (error) {
-    console.log(error);
+    console.error("Failed to send contact email", error);
     return {
       success: false,
       message: "Something went wrong. Please try again.",

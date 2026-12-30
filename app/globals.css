@@ -6,8 +6,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,8 +45,6 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
-
   --breakpoint-xs: 36rem;
   --breakpoint-2xs: 30rem;
 
@@ -56,24 +53,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: #f4f5f7;
-  --foreground: #1a1f2e;
+  --background: #f1f2fb;
+  --foreground: #14163a;
   --card: #ffffff;
-  --card-foreground: #1a1f2e;
+  --card-foreground: #14163a;
   --popover: #ffffff;
-  --popover-foreground: #1a1f2e;
+  --popover-foreground: #14163a;
   --primary: #3e3bf6;
   --primary-foreground: #ffffff;
   --secondary: #818cf8;
-  --secondary-foreground: #1a1f2e;
-  --muted: #e2e4e9;
-  --muted-foreground: #64748b;
+  --secondary-foreground: #14163a;
+  --muted: #e1e3f4;
+  --muted-foreground: #565a80;
   --accent: #3e3bf6;
   --accent-foreground: #ffffff;
   --destructive: #dc2626;
   --success: #1b8b44;
-  --border: #d1d5db;
-  --input: #e8eaee;
+  --border: #cdd0ea;
+  --input: #cdd0ea;
   --ring: #3e3bf6;
   --chart-1: #3e3bf6;
   --chart-2: #06b6d4;
@@ -81,7 +78,7 @@
   --chart-4: #f59e0b;
   --chart-5: #a855f7;
   --sidebar: #ffffff;
-  --sidebar-foreground: #1a1f2e;
+  --sidebar-foreground: #14163a;
   --sidebar-primary: #3e3bf6;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #3e3bf6;
@@ -92,39 +89,39 @@
 }
 
 .dark {
-  --background: #07080d;
-  --foreground: #e8edf5;
-  --card: #0d111f;
-  --card-foreground: #e8edf5;
-  --popover: #0d111f;
-  --popover-foreground: #e8edf5;
-  --primary: #5b58ff;
-  --primary-foreground: #07080d;
+  --background: #10122e;
+  --foreground: #eceefc;
+  --card: #191c40;
+  --card-foreground: #eceefc;
+  --popover: #191c40;
+  --popover-foreground: #eceefc;
+  --primary: #7673ff;
+  --primary-foreground: #10122e;
   --secondary: #818cf8;
-  --secondary-foreground: #07080d;
-  --muted: #1a1f2e;
-  --muted-foreground: #8892a8;
-  --accent: #5b58ff;
-  --accent-foreground: #e8edf5;
+  --secondary-foreground: #10122e;
+  --muted: #262a56;
+  --muted-foreground: #a9aed3;
+  --accent: #7673ff;
+  --accent-foreground: #10122e;
   --destructive: #f87171;
   --success: #34d399;
-  --border: #1e2433;
-  --input: #131826;
-  --ring: #5b58ff;
-  --chart-1: #5b58ff;
+  --border: #343968;
+  --input: #343968;
+  --ring: #7673ff;
+  --chart-1: #7673ff;
   --chart-2: #22d3ee;
   --chart-3: #34d399;
   --chart-4: #fbbf24;
   --chart-5: #a78bfa;
-  --sidebar: #0d111f;
-  --sidebar-foreground: #e8edf5;
-  --sidebar-primary: #5b58ff;
-  --sidebar-primary-foreground: #07080d;
-  --sidebar-accent: #5b58ff;
-  --sidebar-accent-foreground: #e8edf5;
-  --sidebar-border: #1e2433;
-  --sidebar-ring: #5b58ff;
-  --spotlight: #5b58ff33;
+  --sidebar: #191c40;
+  --sidebar-foreground: #eceefc;
+  --sidebar-primary: #7673ff;
+  --sidebar-primary-foreground: #10122e;
+  --sidebar-accent: #7673ff;
+  --sidebar-accent-foreground: #eceefc;
+  --sidebar-border: #343968;
+  --sidebar-ring: #7673ff;
+  --spotlight: #7673ff33;
 }
 
 @layer base {
@@ -137,17 +134,27 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer components {
+  /* One left edge shared by every section */
+  .container-page {
+    @apply 2xs:px-8 mx-auto w-full max-w-7xl px-5 md:px-10;
+  }
+
+  .display {
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .text-section {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+  }
 }
 
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

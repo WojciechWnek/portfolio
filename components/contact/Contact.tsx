@@ -9,21 +9,19 @@ import { SOCIAL } from "@/data/social";
 
 const Contact = () => {
   return (
-    <section id="contact" className="2xs:px-8 px-5 py-20 md:px-10">
-      <div className="mx-auto flex max-w-7xl flex-col justify-center gap-5">
-        <h2 className="text-3xl leading-tight font-black tracking-tight md:text-4xl xl:text-5xl">
-          {CONTACT.title}
-        </h2>
-        <div className="mx-auto flex flex-col justify-between gap-15 md:mx-0 md:flex-row">
-          <div className="mt-15 flex flex-col gap-8 md:w-lg">
-            <p className="text-lg">{CONTACT.description}</p>
-            <div className="flex flex-col gap-4 md:items-start">
-              <p className="font-light">Prefer email?</p>
+    <section id="contact" className="py-20 md:py-32">
+      <div className="container-page">
+        <h2 className="display text-section">{CONTACT.title}</h2>
+        <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-12">
+          <div className="flex flex-col gap-8 lg:col-span-5">
+            <p className="max-w-[60ch] text-lg leading-relaxed">{CONTACT.description}</p>
+            <div className="flex flex-col items-start gap-3">
+              <p className="font-medium">Prefer email?</p>
               <CopyEmail />
             </div>
-            <div className="flex flex-col items-start gap-4">
-              <p className="font-light">Social</p>
-              <div className="xs:justify-start flex w-full justify-center gap-4">
+            <div className="flex flex-col items-start gap-3">
+              <p className="font-medium">Social</p>
+              <div className="flex gap-4">
                 {SOCIAL.map(({ icon: Icon, label, link }) => (
                   <Tooltip key={label}>
                     <TooltipTrigger asChild>
@@ -45,7 +43,7 @@ const Contact = () => {
               </div>
             </div>
           </div>
-          <Card className="shadow-xl md:w-xl">
+          <Card className="shadow-none lg:col-span-7">
             <CardContent>
               <ContactForm />
             </CardContent>

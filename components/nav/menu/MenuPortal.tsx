@@ -1,14 +1,12 @@
 "use client";
 
-import { PropsWithChildren, useEffect, useState } from "react";
+import { PropsWithChildren } from "react";
 import { createPortal } from "react-dom";
 
-const MenuPortal = ({ children }: PropsWithChildren) => {
-  const [mounted, setMounted] = useState(false);
+import { useMounted } from "@/lib/use-mounted";
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+const MenuPortal = ({ children }: PropsWithChildren) => {
+  const mounted = useMounted();
 
   if (!mounted) return null;
 

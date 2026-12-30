@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/app/providers";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 
 import Nav from "@/components/nav/Nav";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -36,9 +32,9 @@ export const metadata: Metadata = {
     title: "Wojciech Wnek – Frontend Developer",
     description:
       "Explore my portfolio showcasing projects, skills, and experience in building modern, scalable web applications.",
-    url: "https://github.com/WojciechWnek",
+    url: "/",
     siteName: "Wojciech Wnek Portfolio",
-    locale: "en-US",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
@@ -51,7 +47,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  metadataBase: new URL("https://github.com/WojciechWnek"),
+  metadataBase: new URL("https://portfolio.wownek.pl"),
 };
 
 export default function RootLayout({
@@ -60,8 +56,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}>
+    <html lang="en" className={`${archivo.variable} h-full`} suppressHydrationWarning>
+      <body className="min-h-full antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Nav />
           {children}

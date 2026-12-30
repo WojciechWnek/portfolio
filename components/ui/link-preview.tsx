@@ -5,6 +5,7 @@ import { encode } from "qss";
 import React, { PropsWithChildren } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 
+import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
 
 type LinkPreviewProps = {
@@ -12,8 +13,6 @@ type LinkPreviewProps = {
   className?: string;
   width?: number;
   height?: number;
-  quality?: number;
-  layout?: string;
 } & ({ isStatic: true; imageSrc: string } | { isStatic?: false; imageSrc?: never });
 
 export const LinkPreview = ({
@@ -22,8 +21,6 @@ export const LinkPreview = ({
   className,
   width = 200,
   height = 125,
-  quality = 50,
-  layout = "fixed",
   isStatic = false,
   imageSrc = "",
 }: PropsWithChildren<LinkPreviewProps>) => {
@@ -47,19 +44,15 @@ export const LinkPreview = ({
 
   const [isOpen, setOpen] = React.useState(false);
 
-  const [isMounted, setIsMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useMounted();
 
   const springConfig = { stiffness: 100, damping: 15 };
   const x = useMotionValue(0);
 
   const translateX = useSpring(x, springConfig);
 
-  const handleMouseMove = (event: any) => {
-    const targetRect = event.target.getBoundingClientRect();
+  const handleMouseMove = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const targetRect = event.currentTarget.getBoundingClientRect();
     const eventOffsetX = event.clientX - targetRect.left;
     const offsetFromCenter = (eventOffsetX - targetRect.width / 2) / 2; // Reduce the effect to make it subtle
     x.set(offsetFromCenter);
@@ -69,6 +62,7 @@ export const LinkPreview = ({
     <>
       {isMounted ? (
         <div className="hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- external, generated screenshot */}
           <img src={src} width={width} height={height} alt="hidden image" />
         </div>
       ) : null}
@@ -119,6 +113,7 @@ export const LinkPreview = ({
                   className="block rounded-xl border-2 border-transparent bg-white p-1 shadow hover:border-neutral-200 dark:hover:border-neutral-800"
                   style={{ fontSize: 0 }}
                 >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- external, generated screenshot */}
                   <img
                     src={isStatic ? imageSrc : src}
                     width={width}

@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { LinkPreview } from "../ui/link-preview";
 
 export type ProjectsEntry = {
@@ -17,48 +16,43 @@ export type ProjectEntry = {
 
 const Projects = ({ projects }: ProjectsEntry) => {
   return (
-    <ul className="-ml-5 flex flex-col gap-4 xl:ml-0">
+    <ul className="mt-12 border-b">
       {projects.map((project) => (
-        <li key={project.title}>
-          <Card className="gap-1 shadow-lg">
-            <CardHeader>
-              <CardTitle>
-                <h4 className="lg:text-lg">{project.title}</h4>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-sm lg:text-base">
-              <div>{project.description}</div>
-              <div className="mt-3 flex items-center justify-between">
-                <ul className="flex">
-                  {project.technologies.map((item, index) => (
-                    <li
-                      key={index}
-                      className="bg-background flex h-8 w-8 items-center justify-center rounded-full border lg:h-10 lg:w-10"
-                      style={{
-                        transform: `translateX(-${5 * index + 2}px)`,
-                      }}
-                    >
-                      <Image
-                        width={24}
-                        height={24}
-                        src={"./" + item + ".svg"}
-                        alt={item}
-                        className="aspect-square rounded-sm p-px lg:w-7"
-                      />
-                    </li>
-                  ))}
-                </ul>
-                {!!project.link && (
-                  <LinkPreview
-                    url={project.link}
-                    className="flex h-min items-center justify-center gap-1 rounded-lg border px-3 py-1"
-                  >
-                    Read more <ArrowUpRight />
-                  </LinkPreview>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+        <li
+          key={project.title}
+          id={project.title.toLowerCase()}
+          className="scroll-mt-16 border-t py-8"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h4 className="display text-2xl md:text-3xl">{project.title}</h4>
+            {!!project.link && (
+              <LinkPreview
+                url={project.link}
+                className="hover:bg-primary hover:text-primary-foreground dark:hover:text-primary-foreground border-primary flex min-h-11 items-center gap-1.5 rounded-md border px-4 font-medium transition-colors"
+              >
+                Read more
+                <span className="sr-only"> about {project.title}</span>
+                <ArrowUpRight aria-hidden className="size-4" />
+              </LinkPreview>
+            )}
+          </div>
+          <p className="mt-4 max-w-[68ch] leading-relaxed md:text-lg md:leading-relaxed">
+            {project.description}
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-4">
+            {project.technologies.map((item) => (
+              <li key={item}>
+                <Image
+                  width={28}
+                  height={28}
+                  src={`/${item}.svg`}
+                  alt={item}
+                  title={item}
+                  className="size-7 object-contain"
+                />
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ul>

@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     title: "Wojciech Wnek – Frontend Developer",
     description:
       "Explore my portfolio showcasing projects, skills, and experience in building modern, scalable web applications.",
-    url: "https://github.com/WojciechWnek",
+    url: "/",
     siteName: "Wojciech Wnek Portfolio",
-    locale: "en-US",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  metadataBase: new URL("https://github.com/WojciechWnek"),
+  metadataBase: new URL("https://portfolio.wownek.pl"),
 };
 
 export default function RootLayout({

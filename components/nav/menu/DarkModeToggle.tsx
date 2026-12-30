@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { useMounted } from "@/lib/use-mounted";
 import { Button } from "../../ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const DarkModeToggle = () => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { setTheme, resolvedTheme } = useTheme();
-
-  useEffect(() => setMounted(true), []);
 
   if (!mounted) {
     return (

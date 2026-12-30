@@ -1,5 +1,4 @@
 import { Card, CardContent } from "../ui/card";
-import Image from "next/image";
 
 type ReferenceCardProps = {
   name: string;
